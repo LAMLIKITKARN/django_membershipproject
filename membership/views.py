@@ -11,6 +11,7 @@ from django.template import loader
 def index(request):
     return render(request, 'index.html')
 
+#check email
 def check_email_exist(eml):
     row = Member.objects.filter(email=eml)
     if row.count()==0:
@@ -19,28 +20,37 @@ def check_email_exist(eml):
         return True
     
 def member_signup(request):
+    #check incoming email
     if request.headers.get('x-requested-with') == 'XMLHttpRequest':
         email = request.GET.get('email','')
         exist = check_email_exist(email)
         return JsonResponse({'exist':exist})
     
+    #if login already go to main page
     if 'id' in request.session:
         return redirect(reverse('member_home'))
     
+    #if post data form form is incoming
     err_msg = None
     if request.method == 'POST':
         form = MemberForm(request.POST)
+
         if form.is_valid():
+            #if email not exist save form into database
             if not check_email_exist(request.POST['email']):
                 r = form.save()
-
+                #after save immediately login to home menu 
+                # and store some data in session
                 request.session['id'] = r.id
                 request.session['name'] = r.name
                 return redirect(reverse('member_home'))
+            
             else:
                 err_msg = 'this user is existed'
+
         else:
             err_msg = 'data is not correct'
+
     else:
         form = MemberForm()
 
@@ -61,12 +71,11 @@ def member_signin(request):
         email = request.POST.get('email','')
         password = request.POST.get('password','')
         save = request.POST.get('save', False)
-
         row = Member.objects.filter(Q(email=email)&Q(password=password))
+
         if row.count() == 1:
             request.session['id'] = row[0].id
             request.session['name'] = row[0].name
-
             tmp = loader.get_template('member-home.html')
             data = {'name':row[0].name}
             response = HttpResponse(tmp.render(data, request))
