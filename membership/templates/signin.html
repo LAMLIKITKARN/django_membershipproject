@@ -1,0 +1,28 @@
+{% extends 'template.html' %}
+{% block title %}Signin{% endblock %}
+
+{% block body %}
+    <form method="post" class="text-center">
+        <br>
+        <h5 class="text-center">Login</h5>
+        <br>
+        {% if err_msg != None %}
+            <div class = 'text-danger'>
+                {{ err_msg }}
+            </div>
+            <br>
+        {% endif %}
+
+        {% csrf_token %}
+        {{form.as_p}}
+        <br>
+        <p>
+            <button class="btn btn-primary">login</button>
+            <br><br>
+            <a href="/">main menu</a> 
+            <a href="{% url 'member_signup' %}">signup</a>
+        </p>
+    </form>
+    <br>
+
+{% endblock %}

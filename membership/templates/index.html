@@ -1,0 +1,16 @@
+{% extends 'template.html' %}
+{% load static %}
+{% block title %}Main{% endblock %}
+
+{% block body %}
+
+<div class="text-center mt-4">
+    <h4>Membership</h4>
+    <br>
+    <a href="{% url 'member_signup' %}">Signup</a>
+    <br>
+    <a href="{% url 'member_signin' %}">Signin</a>
+</div>
+
+
+{% endblock %}

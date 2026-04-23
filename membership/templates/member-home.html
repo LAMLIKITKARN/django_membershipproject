@@ -1,0 +1,31 @@
+{% extends 'template.html' %}
+{% block title %}Signin{% endblock %}
+
+{% block style %}
+
+    <style>
+        a.btn{width: 200px;margin-bottom: 10ox;}
+    </style>
+
+
+{% endblock %}
+{% block body %}
+<div class="text-center">
+    <h4>Hello</h4>
+    <h5>Welcome</h5>
+    <br>
+    <a href="{% url 'member_update' %}" class="btn btn-primary">edit member info</a><br>
+    <a href="javascript:resign()" class="btn btn-danger">cancel membership</a><br>
+    <a href="{% url 'member_signout' %}" class="btn btn-warning">sign out</a><br>
+</div>
+<script>
+function resign(){
+    var msg = 'do you want to resign';
+    if(!confirm(msg)){
+        return;
+    }else{
+        location.href = "{% url 'member_resign' %}";
+    }
+}
+</script>
+{% endblock %}

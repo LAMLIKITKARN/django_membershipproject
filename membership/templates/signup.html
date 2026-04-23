@@ -1,0 +1,68 @@
+{% extends 'template.html' %}
+{% block title %}Signup{% endblock %}
+
+{% block body %}
+    <form method="post" action="{{ action }}" class="text-center">
+        <br>
+        <h5 class="text-center">member data</h5>
+        <br>
+        {% if err_msg %}
+            <div class = 'text-danger'>
+                {{ err_msg }}
+            </div>
+            <br>
+        {% endif %}
+
+        {% csrf_token %}
+        {{form.as_p}}
+        <br>
+        <p>
+            <button type="button" onclick="formSubmit(this)"
+            class="btn btn-primary">submit</button>
+            <br><br>
+            <a href="{% url 'index' %}">cancel</a>
+        </p>
+    </form>
+    <br>
+
+    <script>
+    function formSubmit(bt){
+        var pswd = document.getElementById('id_password').value;
+        var pswd_cf = document.getElementById('id_confirm_pswd').value;
+
+        if(pswd != pswd_cf){
+            alert('Both of the password must be the same')
+        }
+        else{
+            document.querySelector('form').submit();
+        }
+    }
+
+    var el = document.getElementById('id_email');
+    el.onblur = function(){
+        if(el.value.trim() == ''){
+            return;
+        }
+
+        axios({
+            url:'',
+            params:{'email':el.value},
+            timeout: 3000,
+            headers:{'X-Requested-With': 'XMLHttpRequest'}
+        })
+        .then(response =>{
+            if (response.data.exist == true){
+                el.value = '';
+                alert('this user already exist')
+            }
+            else{
+                //...
+            }
+        })
+        .catch(error => {
+            alert(error)
+        });
+    }
+    </script>
+
+{% endblock %}
