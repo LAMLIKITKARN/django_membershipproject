@@ -1,16 +1,35 @@
 {% extends 'template.html' %}
-{% load static %}
-{% block title %}Main{% endblock %}
+{% block title %}Signin{% endblock %}
 
 {% block body %}
+    <div class="login-box">
+        <form method="post" class="text-center">
+            <h5>Login</h5>
 
-<div class="text-center mt-4">
-    <h4>Membership</h4>
-    <br>
-    <a href="{% url 'member_signup' %}">Signup</a>
-    <br>
-    <a href="{% url 'member_signin' %}">Signin</a>
-</div>
+            {% if err_msg != None %}
+                <div class='text-danger'>
+                    {{ err_msg }}
+                </div>
+            {% endif %}
 
+            {% csrf_token %}
+            <div class="form-group text-start">
+                <label>Email</label>
+                {{ form.email }}
+            </div>
+
+            <div class="form-group text-start">
+                <label>Password</label>
+                {{ form.password }}
+            </div>
+
+            <button class="btn btn-primary w-100">Login</button>
+
+            <p style="margin-top:10px; color:#666; font-size: 15px;">
+                Don't have an account?
+                <a href="{% url 'member_signup' %}">Sign up</a>
+            </p>
+        </form>
+    </div>
 
 {% endblock %}

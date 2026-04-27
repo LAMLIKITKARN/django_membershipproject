@@ -8,8 +8,6 @@ from django.views.decorators.csrf import csrf_exempt
 from django.template import loader
 
 # Create your views here.
-def index(request):
-    return render(request, 'index.html')
 
 #check email
 def check_email_exist(eml):
@@ -61,25 +59,32 @@ def member_signup(request):
     })
 
 @csrf_exempt
-def member_signin(request):
+def index(request):
     if 'id' in request.session:
         return redirect(reverse('member_home'))
     
+    #POST data in 
     err_msg = None
     if request.method == 'POST':
         form = SigninForm(request.POST)
         email = request.POST.get('email','')
         password = request.POST.get('password','')
         save = request.POST.get('save', False)
+
+        #check email and password 
         row = Member.objects.filter(Q(email=email)&Q(password=password))
 
+        #if have email in database
         if row.count() == 1:
             request.session['id'] = row[0].id
             request.session['name'] = row[0].name
+
+            #create a HttpResponse object to send data 
             tmp = loader.get_template('member-home.html')
             data = {'name':row[0].name}
             response = HttpResponse(tmp.render(data, request))
             
+            #if keep data in this PC is checked, keeo data in cookie
             if save:
                 age = 86400 #1 day cookie
                 response.set_cookie('email',value=email, max_age=age)
@@ -96,6 +101,8 @@ def member_signin(request):
         else:
             err_msg = 'email or password is incorrect'
 
+    #if web page have cookie 
+    #read cookie and fill form
     elif 'email' in request.COOKIES:
         email = request.COOKIES.get('email','')
         password = request.COOKIES.get('password','')
@@ -107,7 +114,7 @@ def member_signin(request):
     else:
         form = SigninForm()
     
-    return render(request, 'signin.html', {'form':form, 'err_msg':err_msg})
+    return render(request, 'index.html', {'form':form, 'err_msg':err_msg})
 
 def member_home(request):
 
@@ -151,8 +158,11 @@ def member_update(request):
         form = MemberForm(instance=row, data=request.POST)
         if form.is_valid():
             form.save()
+
+            #update name in session
             request.session['name'] = row.name
         
+        #return to home page
         return redirect(reverse('member_home'))
     
     else:
