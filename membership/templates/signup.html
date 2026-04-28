@@ -1,29 +1,69 @@
 {% extends 'template.html' %}
 {% block title %}Signup{% endblock %}
 
-{% block body %}
-    <form method="post" action="{{ action }}" class="text-center">
-        <br>
-        <h5 class="text-center">member data</h5>
-        <br>
-        {% if err_msg %}
-            <div class = 'text-danger'>
-                {{ err_msg }}
-            </div>
-            <br>
-        {% endif %}
+{% block style %}  
+<style>
+        .signup-box {
+            background: white;
+            padding: 30px;
+            width: 400px;
+            border-radius: 20px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            font-size: 30px;
+        }  
 
-        {% csrf_token %}
-        {{form.as_p}}
-        <br>
-        <p>
-            <button type="button" onclick="formSubmit(this)"
-            class="btn btn-primary">submit</button>
-            <br><br>
-            <a href="{% url 'index' %}">cancel</a>
-        </p>
-    </form>
-    <br>
+        .form-group{
+            font-size: 20px;
+
+        }
+        
+    </style>
+{% endblock %}
+
+{% block body %}
+    <div class="signup-box">
+        <form method="post" action="{{ action }}" class="text-center">
+            <h5 class="text-center">Member Data</h5>
+            {% if err_msg %}
+                <div class = 'text-danger'>
+                    {{ err_msg }}
+                </div>
+            {% endif %}
+
+            {% csrf_token %}
+            <div class="form-group text-start">
+                <label>Name</label>
+                {{ form.name }}
+            </div>
+
+            <div class="form-group text-start">
+                <label>Email</label>
+                {{ form.email }}
+            </div>
+
+            <div class="form-group text-start">
+                <label>Phone number</label>
+                {{ form.phone_number }}
+            </div>
+
+            <div class="form-group text-start">
+                <label>Password</label>
+                {{ form.password }}
+            </div>
+            
+            <div class="form-group text-start">
+                <label>Re-enter Password</label>
+                {{ form.confirm_pswd }}
+            </div>
+
+            <p>
+                <button type="button" onclick="formSubmit(this)"
+                class="btn btn-primary w-100">Signup</button>
+                <br>
+                <a href="{% url 'index' %}" class="btn btn-secondary w-100">Cancel</a>
+            </p>
+        </form>
+    </div>
 
     <script>
     function formSubmit(bt){

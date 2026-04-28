@@ -1,6 +1,25 @@
 {% extends 'template.html' %}
 {% block title %}Signin{% endblock %}
 
+{% block style %}  
+<style>
+        .login-box {
+            background: white;
+            padding: 30px;
+            width: 300px;
+            border-radius: 20px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            font-size: 30px;
+        }  
+
+        .form-group{
+            font-size: 20px;
+
+        }
+        
+    </style>
+{% endblock %}
+
 {% block body %}
     <div class="login-box">
         <form method="post" class="text-center">
@@ -23,7 +42,7 @@
                 {{ form.password }}
             </div>
 
-            <button class="btn btn-primary w-100">Login</button>
+            <button class="btn btn-primary w-100"; style="margin-top: 20px;">Login</button>
 
             <p style="margin-top:10px; color:#666; font-size: 15px;">
                 Don't have an account?

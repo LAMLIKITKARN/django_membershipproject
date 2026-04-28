@@ -119,7 +119,7 @@ def index(request):
 def member_home(request):
 
     if 'id' not in request.session:
-        return redirect(reverse('member_signin'))
+        return redirect(reverse('index'))
     
     id = request.session['id']
     name = request.session['name']
@@ -131,7 +131,7 @@ def member_signout(request):
         del request.session['id']
         del request.session['name']
 
-    return redirect(reverse('member_signin'))
+    return redirect(reverse('index'))
 
 def member_resign(request):
     if 'id' in request.session:
@@ -149,7 +149,7 @@ def member_update(request):
         return JsonResponse({'exist':exist})
     
     if 'id' not in request.session:
-        return redirect(reverse('member_signin'))
+        return redirect(reverse('index'))
     
     id = request.session['id']
 
