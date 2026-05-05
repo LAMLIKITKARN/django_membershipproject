@@ -20,7 +20,7 @@
     <style>
                 
         body {
-            background: #82eefd;
+            background: linear-gradient(to bottom, #ffffff 0%, #dff6ff 50%, #82eefd 100%);
             color: #222;
 
             height: 100vh;           
@@ -44,8 +44,7 @@
     {% block body %}
     {% endblock %}
     <br>
-    <footer class="text-center" style="position:absolute; bottom:10px; width:100%;">
-        &copy; {% now 'Y' %} Likit Corp. - All rights reserved
-    </footer>
+    {% block footer %}
+    {% endblock%}
 </body>
 </html>

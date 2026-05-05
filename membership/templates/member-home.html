@@ -1,25 +1,43 @@
 {% extends 'template.html' %}
+{% load static %}
 {% block title %}Signin{% endblock %}
 
 {% block style %}
 
     <style>
-        a.btn{width: 200px;margin-bottom: 10ox;}
+        .btn{width: 200px;margin-bottom: 10ox;}
+
+        .menu{
+            font-size: 20px;
+            padding: 30px;
+        }
     </style>
 
 
 {% endblock %}
 {% block body %}
-<div class="text-center">
-    <h4>Hello</h4>
-    <h5>Welcome</h5>
-    <br>
-    <a href="{% url 'member_update' %}" class="btn btn-primary">edit member info</a><br>
-    <a href="javascript:resign()" class="btn btn-danger">cancel membership</a><br>
-    <a href="{% url 'member_signout' %}" class="btn btn-warning">sign out</a><br>
-</div>
+<table style="border-collapse:collapse;"width="100%" height="100%">
+    <tr>
+        <td colspan="4"><img src="{% static 'logo2.png'%}" height="120px"></td>
+    </tr>
+    <tr class="menu">
+        <td>stock in</td><td>stock out</td><td>reserve</td><td>setting</td>
+    </tr>
+    <tr>
+        <td colspan="4">
+            <div class="text-center">
+            <h4>Hello</h4>
+            <h5>Welcome</h5>
+            <br>
+            <a href="{% url 'member_update' %}" class="btn btn-primary">edit member info</a><br>
+            <a href="javascript:resign()" class="btn btn-danger">cancel membership</a><br>
+            <a href="{% url 'member_signout' %}" class="btn btn-warning">sign out</a><br>
+            </div>
+        </td>
+    </tr>
+</table>    
 <script>
-function resign(){
+    function resign(){
     var msg = 'do you want to resign';
     if(!confirm(msg)){
         return;
@@ -28,4 +46,11 @@ function resign(){
     }
 }
 </script>
+
 {% endblock %}
+
+{% block footer %}
+<footer class="footer-box" style="position:absolute; bottom:10px; width:100%;">
+    test footer
+</footer>
+{% endblock%}
